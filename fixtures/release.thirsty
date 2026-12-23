@@ -1,0 +1,11 @@
+module release_demo: governed
+drink points: Int = (2 + 3) * 4
+drink limit: Int = 8
+drink ready: Bool = points > limit and not false
+thirsty (ready) {
+    drink message: String = "release ready"
+    pour message
+    pour points
+} hydrated {
+    pour "release held"
+}

@@ -1,0 +1,39 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Candidate outcomes:
+Thirsty-Lang 0.9.25
+Node v24.24.0
+PASS PROD.COMPILER.FRONTEND
+PASS PROD.COMPILER.DIAGNOSTICS
+PASS PROD.COMPILER.TYPED-IR
+PASS PROD.COMPILER.OPTIMIZATION
+PASS PROD.COMPILER.TARGET-PARITY
+PASS PROD.COMPILER.SOURCE-MAPS
+PASS PROD.COMPILER.GOVERNANCE
+PASS PROD.COMPILER.FAIL-CLOSED
+8/8 passed
+
+Selected frozen TL0925-C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.LANG.PURE
+PASS TL0925.LANG.PARSE-REFUSAL
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.NODE.STDOUT-ALLOW
+PASS TL0925.NODE.STDOUT-DENY
+PASS TL0925.NODE.POLICY-BINDING
+
+Reviewed file SHA-256:
+  248864079d52fdef273599c4e212ab362df7c733ac2b921120cda63a21701168  src/tl_compiler/frontend.py
+  414236158416fbcddee7d17c60e88fbaef5fbd797abd5c7b1212f78b19dd263c  src/tl_compiler/lowering.py
+  5d88c5db035dc831791f6295fa2e6d2c9cfd58f9debd26f3724db127d4656c70  src/tl_compiler/cli.py
+  ee5d04c479119b5cfb7b8e6ff67d2e59697c90345f71b8ec56af3aa26f782c37  fixtures/allow.tarl
+  ba89bbb0b3006a6865cacc27562c192748a935292757c6026119f1a586b7f765  fixtures/deny.tarl
+  c5fccae4c0a95302c5e4b06339563401f7a6cebe30568d9ddb8bba86d8f1be6f  fixtures/release.thirsty
+  d066aa68d79d3510ed34c4dd1fc615381d5811de6a2edae9aa1ff96bece5ec21  tests/verify.py
+  bacb7b3e11c1b22096a415de87d75064876fccf883ac879675685724009794f2  pyproject.toml
+Scope: Linux, Node, and the admitted static subset; no function code generation, machine-code or non-Linux gate.

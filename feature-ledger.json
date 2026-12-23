@@ -1,0 +1,334 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-COMPILERTOOLS-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-compiler-tools",
+    "owner": "Thirsty",
+    "title": "Lexing, parsing, and AST views",
+    "contract": "Inspect the pinned lexer and parser outputs and source positions.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.COMPILER.FRONTEND",
+        "expected": "Reference tokens and AST match exact golden kinds/spans; function syntax is inspectable.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.COMPILER.DIAGNOSTICS",
+        "expected": "Lexical, malformed syntax, wrong type and unknown binding inputs report structured errors.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-COMPILERTOOLS-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-compiler-tools",
+    "owner": "Thirsty",
+    "title": "Typed semantic lowering",
+    "contract": "Find supported binding and type issues before invoking the generator.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.COMPILER.DIAGNOSTICS",
+        "expected": "Lexical, malformed syntax, wrong type and unknown binding inputs report structured errors.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.COMPILER.TYPED-IR",
+        "expected": "IR resolves binding and branch types; overflow and out-of-scope references are refused.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.COMPILER.FAIL-CLOSED",
+        "expected": "Missing policy, unsupported target, unadmitted constructs and existing output locations produce no replacement artifacts.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-COMPILERTOOLS-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-compiler-tools",
+    "owner": "Thirsty",
+    "title": "Verified optimization passes",
+    "contract": "Typed folding and immutable propagation preserve evaluated values and output sites.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.COMPILER.OPTIMIZATION",
+        "expected": "A seeded mixed fixture retains independently expected output across all optimization levels; effect footprint is unchanged.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-COMPILERTOOLS-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-compiler-tools",
+    "owner": "Thirsty",
+    "title": "Source maps",
+    "contract": "Compose pinned backend ranges to normalized source and original statement spans.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.COMPILER.SOURCE-MAPS",
+        "expected": "Generated stdout Node ranges compose back to the original statement; receipt SHA-256 values verify.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-COMPILERTOOLS-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-compiler-tools",
+    "owner": "Thirsty",
+    "title": "Policy-bound code generation",
+    "contract": "Emit normalized Thirsty-Lang and a pinned brokered Node artifact; unsupported targets fail closed.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.COMPILER.TARGET-PARITY",
+        "expected": "Official governed Node and normalized Thirsty output match the reference fixture.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.COMPILER.GOVERNANCE",
+        "expected": "Deny policy, mismatched policy and bare Node do not permit stdout; normalized source remains governed by the interpreter.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.COMPILER.FAIL-CLOSED",
+        "expected": "Missing policy, unsupported target, unadmitted constructs and existing output locations produce no replacement artifacts.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-COMPILERTOOLS-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-compiler-tools",
+    "owner": "Thirsty",
+    "title": "Function lowering and code generation",
+    "contract": "Lower functions and calls after proving dynamic type/closure behavior and effect preservation. This item is not retired; only syntax views are currently supported.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d01972067d482934920cd345d1a9ca43e3c520d5",
+        "locator": "README.md#code-generator"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.COMPILER.FUNCTION-CODEGEN",
+        "expected": "Typed function calls and nested lexical bindings match reference output; governed effects retain authority checks across calls.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "BLOCKED"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]
